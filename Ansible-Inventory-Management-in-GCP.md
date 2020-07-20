@@ -11,7 +11,7 @@ The process is not flawless for GCP.
         - This still needs `ansible.cfg` and remote_user values for GCP
 
 
-## Sample inventory.gcp.yaml file
+### Sample inventory.gcp.yaml file
 ```
 # dynamic GCP inventory management
 plugin: gcp_compute
@@ -31,4 +31,16 @@ compose:
   # Set an inventory parameter to use the Public IP address to connect to the host
   # For Private ip use "networkInterfaces[0].networkIP"
   ansible_host: networkInterfaces[0].accessConfigs[0].natIP
+```
+
+### Sample ansible.cfg file
+```
+[defaults]
+host_key_checking = False
+inventory = hosts
+remote_user = tansudasli
+private_key_file = ~/.ssh/google_compute_engine
+
+[inventory]
+enable_plugins = host_list, script, yaml, ini, auto, gcp_compute
 ```
