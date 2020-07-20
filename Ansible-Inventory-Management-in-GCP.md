@@ -9,3 +9,26 @@ The process is not flawless for GCP.
     - To see the inventory, Run `ansible-inventory -i inventory.gcp.yaml --list --export  --output output `
     - Run `ansible-playbook configuration.yaml -i inventory.gcp.yaml` as parameter to define inventory where necessary.
         - This still needs `ansible.cfg` and remote_user values for GCP
+
+
+## Sample inventory.gcp.yaml file
+```
+# dynamic GCP inventory management
+plugin: gcp_compute
+projects:
+  - sandbox-236618
+auth_kind: serviceaccount
+service_account_file: ~/.ssh/ansible-sandbox-236618-5fd34807ceb2.json
+filters: []   # can be used to filter by network tags 
+keyed_groups:
+  # Create groups from GCE labels
+  - prefix: gcp
+    key: labels
+# hostnames:
+#   # List host by name instead of the default public ip
+#   - name
+compose:
+  # Set an inventory parameter to use the Public IP address to connect to the host
+  # For Private ip use "networkInterfaces[0].networkIP"
+  ansible_host: networkInterfaces[0].accessConfigs[0].natIP
+```
