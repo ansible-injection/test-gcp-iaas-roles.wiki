@@ -4,7 +4,7 @@
 ```
 # env file for GCP related variables
 
-export PROJECT_ID=sandbox-236618
+export PROJECT_ID=.....
 
 export SERVICE_ACCOUNT_NAME=ansible
 export SERVICE_ACCOUNT_DISPLAY_NAME="ansible service account"
