@@ -1,6 +1,6 @@
 # Releases
 
-### - 2.0.0-GCP-CORE: Create N instance(s) w/ playbooks on GCP
+### 2.0.0-GCP-CORE: Create N instance(s) w/ playbooks on GCP
     - boot-disk, data-disk, 
     - static IP, 
     - user creation, 
