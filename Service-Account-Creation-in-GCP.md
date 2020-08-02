@@ -13,7 +13,7 @@ export SERVICE_ACCOUNT_EMAIL=${SERVICE_ACCOUNT_NAME}@${PROJECT_ID}.iam.gservicea
 # may be less auth. is more appropriate
 export SERVICE_ACCOUNT_ROLE_NAME=roles/admin
 
-export SERVICE_ACCOUNT_KEY_FILE=${SERVICE_ACCOUNT_NAME}-${PROJECT_ID}-5fd34807ceb2.json
+export SERVICE_ACCOUNT_KEY_FILE=${SERVICE_ACCOUNT_NAME}.json
 ```
 
 ### Sample create-service-account.sh file
